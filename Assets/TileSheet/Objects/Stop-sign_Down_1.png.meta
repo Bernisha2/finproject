@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -120,13 +120,25 @@ TextureImporter:
         y: 0
         width: 16
         height: 25
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5235976, y: 0.48274013}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 8, y: -6.5}
+        - {x: 8, y: -5.5}
+        - {x: 8, y: 10.5}
+        - {x: 6, y: 12.5}
+        - {x: -5, y: 12.5}
+        - {x: -8, y: 11.5}
+        - {x: -8, y: 5.2900314}
+        - {x: -8, y: 3.5}
+        - {x: -8, y: -4.5}
+        - {x: -2, y: -7.5}
+        - {x: -7, y: -12.5}
+        - {x: 5, y: -12.5}
+      tessellationDetail: 0.1
       bones: []
       spriteID: c68b34cd005faf4f0800000000000000
       internalID: -794053000233240468
@@ -138,7 +150,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: d8b8cfb0f61514d1f97c18afafff00e8
     internalID: 0
     vertices: []
     indices: 
