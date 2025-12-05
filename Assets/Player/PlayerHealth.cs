@@ -9,9 +9,9 @@ public class PlayerHealth : MonoBehaviour
     public Animator anim;
     public AudioClip hurtSound;
     public AudioClip deathSound;
-    private Vector3 healthBarScale;
-    private bool isDead = false;
-    private AudioSource audioSource;
+    public Vector3 healthBarScale;
+    public bool isDead = false;
+    public AudioSource audioSource;
 
     void Start()
     {
@@ -47,7 +47,7 @@ public class PlayerHealth : MonoBehaviour
     void UpdateHealthBar()
     {
         float healthPercent = (float)currentHealth / (float)maxHealth;
-        healthBarFill.localScale = new Vector3(healthPercent * healthBarScale.x, healthBarScale.y, healthBarScale.z);
+        healthBarFill.localScale = new Vector3(healthPercent * healthBarScale.x, healthBarScale.y);
     }
 
     void Die()
@@ -62,7 +62,6 @@ public class PlayerHealth : MonoBehaviour
         anim.SetTrigger("Die");
         GetComponent<PlayerMovement>().enabled = false;
 
-        // Show game over screen after death animation
         Invoke("ShowGameOverScreen", 2f);
     }
 
