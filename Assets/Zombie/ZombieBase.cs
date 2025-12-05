@@ -152,7 +152,7 @@ public class ZombieBase : MonoBehaviour
             currentSpeed = patrolSpeed;
         }
 
-        rb.MovePosition(rb.position + movement.normalized * currentSpeed * Time.fixedDeltaTime);
+        rb.MovePosition(rb.position + movement.normalized * currentSpeed * Time.DeltaTime);
     }
 
     public void TakeDamage(int damage)
