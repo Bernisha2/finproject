@@ -45,7 +45,8 @@ public class ZombieBase : MonoBehaviour
 
     void Update()
     {
-        if (isDead) return;
+        if (isDead) 
+        return;
 
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
@@ -57,30 +58,30 @@ public class ZombieBase : MonoBehaviour
 
         if (distanceToPlayer < chaseDistance)
         {
-            Vector2 direction = (player.position - transform.position).normalized;
-            movement = direction;
-            isAttacking = false;
+        Vector2 direction = (player.position - transform.position).normalized;
+        movement = direction;
+        isAttacking = false;
         }
         else
         {
-            isAttacking = false;
-            if (movingRight)
+        isAttacking = false;
+        if (movingRight)
             {
-                movement = Vector2.right;
-                if (transform.position.x > startPosition.x + patrolDistance)
-                    movingRight = false;
+             movement = Vector2.right;
+             if (transform.position.x > startPosition.x + patrolDistance)
+                 movingRight = false;
             }
             else
             {
-                movement = Vector2.left;
-                if (transform.position.x < startPosition.x - patrolDistance)
-                    movingRight = true;
+              movement = Vector2.left;
+            if (transform.position.x < startPosition.x - patrolDistance)
+             movingRight = true;
             }
         }
 
         if (movement.magnitude > 0 && !isAttacking)
         {
-            lastMovement = movement;
+        lastMovement = movement;
         }
 
         anim.SetFloat("moveX", lastMovement.x);
@@ -101,7 +102,8 @@ public class ZombieBase : MonoBehaviour
 
     void AttackPlayer()
     {
-        if (isDead) return;
+        if (isDead) 
+        return;
 
         isAttacking = true;
         movement = Vector2.zero;
@@ -117,7 +119,7 @@ public class ZombieBase : MonoBehaviour
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
         if (playerHealth != null)
         {
-            playerHealth.TakeDamage(damageAmount);
+        playerHealth.TakeDamage(damageAmount);
         }
 
         Invoke("StopAttacking", 0.5f);
@@ -125,19 +127,19 @@ public class ZombieBase : MonoBehaviour
 
     void StopAttacking()
     {
-        if (isDead) return;
+        if (isDead) 
+        return;
 
-        isAttacking = false;
-        anim.SetBool("isAttacking", false);
+     isAttacking = false;
+    anim.SetBool("isAttacking", false);
     }
 
     void FixedUpdate()
     {
         if (isAttacking || isDead)
         {
-            return;
+        return;
         }
-
         float currentSpeed;
         float distanceToPlayer = Vector2.Distance(transform.position, player.position);
 
@@ -184,7 +186,7 @@ public class ZombieBase : MonoBehaviour
 
         if (deathSound != null && audioSource != null)
         {
-            audioSource.PlayOneShot(deathSound);
+        audioSource.PlayOneShot(deathSound);
         }
 
         if (anim != null)
