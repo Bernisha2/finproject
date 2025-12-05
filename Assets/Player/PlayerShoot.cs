@@ -8,10 +8,10 @@ public class PlayerShoot : MonoBehaviour
     public AudioClip shootSound;
     public float shootVolume = 1.0f;
 
-    private PlayerMovement playerMovement;
-    private Weapon equippedWeapon;
-    private float nextFireTime = 0f;
-    private AudioSource audioSource;
+    public PlayerMovement playerMovement;
+    public Weapon equippedWeapon;
+    public float nextFireTime = 0f;
+    public AudioSource audioSource;
 
     void Start()
     {
@@ -19,13 +19,13 @@ public class PlayerShoot : MonoBehaviour
 
         if (gunPoint == null)
         {
-            gunPoint = transform.Find("GunPoint");
+        gunPoint = transform.Find("GunPoint");
         }
 
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
         {
-            audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource = gameObject.AddComponent<AudioSource>();
         }
     }
 
@@ -33,20 +33,21 @@ public class PlayerShoot : MonoBehaviour
     {
         if (equippedWeapon == null)
         {
-            equippedWeapon = GetComponentInChildren<Weapon>();
+        equippedWeapon = GetComponentInChildren<Weapon>();
         }
     }
 
     public void Shoot()
     {
-        if (Time.time < nextFireTime) return;
+        if (Time.time < nextFireTime)
+        return;
 
         if (bulletPrefab == null || gunPoint == null)
             return;
 
         if (shootSound != null && audioSource != null)
         {
-            audioSource.PlayOneShot(shootSound, shootVolume);
+        audioSource.PlayOneShot(shootSound, shootVolume);
         }
 
         Vector2 shootDirection = playerMovement.GetLastMovement();
@@ -58,7 +59,6 @@ public class PlayerShoot : MonoBehaviour
         {
             bulletScript.SetDirection(shootDirection);
         }
-
         nextFireTime = Time.time + fireRate;
     }
 }
