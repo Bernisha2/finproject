@@ -5,7 +5,6 @@ public class Weapon : MonoBehaviour
 {
     public string weaponName = "Gun";
     public GameObject pickupUI;
-    public float uiDisplayTime = 2f;
 
     private bool isPickedUp = false;
     private Transform player;
@@ -23,48 +22,43 @@ public class Weapon : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Weapon triggered by: " + other.gameObject.name);
         if (other.CompareTag("Player") && !isPickedUp)
-        {
-            Debug.Log("Picking up weapon!");
-            PickUp(other.transform);
-        }
+    {
+      PickUp(other.transform);
+    }
     }
 
     void PickUp(Transform playerTransform)
     {
         isPickedUp = true;
         player = playerTransform;
-
-        // Attach weapon to player (hidden)
-        transform.SetParent(player);
+        
+    transform.SetParent(player);
         transform.localPosition = new Vector3(0.5f, 0, 0);
 
         if (spriteRenderer != null)
         {
-            spriteRenderer.enabled = false;
+        spriteRenderer.enabled = false;
         }
 
-        GetComponent<Collider2D>().enabled = false;
+    GetComponent<Collider2D>().enabled = false;
 
         ShowPickupMessage();
-
-        Debug.Log(weaponName + " picked up!");
     }
 
     void ShowPickupMessage()
     {
-        if (pickupUI != null)
+    if (pickupUI != null)
         {
-            pickupUI.SetActive(true);
+        pickupUI.SetActive(true);
 
-            Text uiText = pickupUI.GetComponentInChildren<Text>();
+        Text uiText = pickupUI.GetComponentInChildren<Text>();
             if (uiText != null)
-            {
-                uiText.text = "Equipped: " + weaponName;
-            }
+    {
+        uiText.text = "Equipped: " + weaponName;
+     }
 
-            Invoke("HidePickupMessage", uiDisplayTime);
+            Invoke("HidePickupMessage", 2f);
         }
     }
 
@@ -72,7 +66,7 @@ public class Weapon : MonoBehaviour
     {
         if (pickupUI != null)
         {
-            pickupUI.SetActive(false);
+        pickupUI.SetActive(false);
         }
     }
 
