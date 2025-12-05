@@ -14,14 +14,12 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
-        // Initialize lastMovement to face down by default
         lastMovement = new Vector2(0, -1);
         playerShoot = GetComponent<PlayerShoot>();
     }
 
     void Update()
     {
-        // Movement input
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
         movement = new Vector2(horizontal, vertical);
@@ -31,7 +29,6 @@ public class PlayerMovement : MonoBehaviour
             lastMovement = movement.normalized;
         }
 
-        // Update animator for movement
         anim.SetFloat("moveX", lastMovement.x);
         anim.SetFloat("MoveY", lastMovement.y);
         anim.SetFloat("speed", movement.magnitude);
@@ -39,13 +36,12 @@ public class PlayerMovement : MonoBehaviour
         bool isWalking = movement.magnitude > 0;
         anim.SetBool("isWalking", isWalking);
 
-        // Check if we picked up a weapon
+
         if (currentWeapon == null)
         {
             currentWeapon = GetComponentInChildren<Weapon>();
         }
-
-        // Attack animation trigger
+        
         if (Input.GetKeyDown(KeyCode.Space) && currentWeapon != null && !isAttacking)
         {
             PlayAttackAnimation();
@@ -56,17 +52,14 @@ public class PlayerMovement : MonoBehaviour
     {
         isAttacking = true;
 
-        // Set blend tree parameters for attack direction
         anim.SetFloat("moveX", lastMovement.x);
         anim.SetFloat("MoveY", lastMovement.y);
 
-        // Trigger the attack animation
+
         anim.SetBool("isAttack", true);
 
-        // Delay the shooting to sync with animation
-        Invoke("PerformShoot", 0.2f); // Adjust this delay based on your animation
-
-        // Stop attacking after animation duration
+       
+        Invoke("PerformShoot", 0.2f); 
         Invoke("StopAttacking", 0.5f);
     }
 
@@ -95,7 +88,6 @@ public class PlayerMovement : MonoBehaviour
         rb.MovePosition(rb.position + movement.normalized * speed * Time.fixedDeltaTime);
     }
 
-    // Public method to get the last movement direction
     public Vector2 GetLastMovement()
     {
         return lastMovement;
